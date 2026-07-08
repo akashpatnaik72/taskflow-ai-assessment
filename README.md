@@ -1,108 +1,178 @@
-# AI-Assisted Full-Stack Interview Exercise
+# TaskFlow AI Assessment
 
-Build a small task tracker in 60 minutes.
+A full-stack Task Tracker application built for the Saiva Space Junior Full Stack AI Assessment.
 
-You are expected to use AI while working. We evaluate how you use it: what you ask for, what you accept, what you reject, and whether you catch mistakes.
+The project focuses on building a simple, reliable, and user-friendly task management system using FastAPI and React. AI tools were used as a development assistant while manually reviewing, testing, and improving the implementation.
 
-## Stack
+## Tech Stack
 
-- Backend: Python with FastAPI
-- Frontend: your choice, inside `frontend/`
-- Storage: in-memory only
+Frontend:
 
-## PR 1: Task CRUD
+* React
+* CSS
 
-Implement task CRUD endpoints:
+Backend:
 
-- `POST /tasks` with body `{"title": "..."}` returns `201` and `{"id", "title", "completed": false}`.
-- Empty or missing `title` returns `422`.
-- `GET /tasks` returns the list of tasks.
-- `PATCH /tasks/{id}` updates `title` and/or `completed`.
-- `PATCH /tasks/{id}` for an unknown id returns `404`.
-- `DELETE /tasks/{id}` returns `204`.
-- `DELETE /tasks/{id}` for an unknown id returns `404`.
+* Python
+* FastAPI
+* Pydantic
 
-Build a minimal frontend that can:
+Storage:
 
-- Show the task list
-- Add a task
-- Toggle completion
+* In-memory storage
 
-Add your own tests:
+Testing:
 
-- At least 2 unit tests
-- At least 1 integration test
+* Pytest
 
-## PR 2: Priority
+## Features
 
-Extend the task tracker with priority support:
+### Task Management
 
-- Add `priority` with allowed values: `"low"`, `"medium"`, `"high"`.
-- Missing priority uses a sensible default, such as `"medium"`.
-- Invalid priority returns `422`.
-- Creating a task without priority still works by using a default.
-- `GET /tasks?priority=high` filters tasks by priority.
-- `GET /tasks?sort=priority` sorts tasks in this order: high, medium, low.
+* Create new tasks
+* View all tasks
+* Update task title
+* Mark tasks as completed or active
+* Delete tasks
 
-Update the frontend with:
+### Priority Management
 
-- A priority select when creating or editing tasks
-- A priority filter
+Supported priorities:
 
-Add your own tests:
+* High
+* Medium
+* Low
 
-- At least 1 regression test
+Features:
 
-## Bonus Features
+* Default priority selection
+* Priority validation
+* Filter tasks by priority
+* Sort tasks based on priority
 
-Bonus features are optional and worth less than 10% of the evaluation. Do not skip required PR1 or PR2 behavior to build them.
+Priority order:
 
-Pick one or two small enhancements if time allows:
+High → Medium → Low
 
-- Dark mode with a visible toggle.
-- Subtasks for a task.
-- A status bar showing total, completed, and remaining tasks.
-- Keyboard shortcuts for adding or toggling tasks.
-- One small innovative improvement of your choice that makes the app easier to use.
+## Productivity Improvements
 
-## Submission
+Additional improvements:
 
-Create your own repository from this template and submit pull request links through this form:
+* Task status dashboard
+* Total, completed, and remaining task count
+* Focus section for important tasks
+* Active and completed task separation
+* Search functionality
+* Priority-based organization
+* Better empty and loading states
+* Light and dark mode support
 
-https://forms.gle/ZJPhfrESDGyJdcRb9
+## Backend API Endpoints
 
-1. Click **Use this template** on GitHub and create a new repository under your own account.
-2. Clone your new repository locally.
-3. Create a branch for PR 1, implement task CRUD, push it, and open a pull request.
-4. Create a branch for PR 2 from your completed PR 1 branch, implement priority support, push it, and open a second pull request.
-5. If your repository is private, add `chaitanya.mandala@saivaspace.com` as a collaborator.
-6. Submit your repository link and both pull request links in the form.
+Create Task
 
-For access issues or questions, email `chaitanya.mandala@saivaspace.com`.
+POST /tasks
 
-Each PR should use the pull request template and explain how you used AI. Before committing, run:
+Request:
 
-```bash
-git config commit.template .gitmessage
-```
+{
+"title": "Complete FastAPI project"
+}
 
-Edit the prefilled commit message so it accurately describes what AI helped with, what you rejected or changed, and what you verified.
+Response:
 
-## Commands
+{
+"id": 1,
+"title": "Complete FastAPI project",
+"completed": false
+}
 
-Set up the backend:
+Get Tasks
 
-```bash
+GET /tasks
+
+Update Task
+
+PATCH /tasks/{id}
+
+Delete Task
+
+DELETE /tasks/{id}
+
+Priority Filtering:
+
+GET /tasks?priority=high
+
+Priority Sorting:
+
+GET /tasks?sort=priority
+
+## Running Backend
+
+Navigate to backend:
+
 cd backend
-python3 -m venv .venv
+
+Create virtual environment:
+
+python -m venv .venv
+
+Activate environment:
+
+Windows:
+
+.venv\Scripts\activate
+
+Linux/Mac:
+
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
 
-Run tests from `backend/` with the virtual environment active:
+Install dependencies:
 
-```bash
+pip install -r requirements.txt
+
+Run application:
+
+uvicorn main:app --reload
+
+## Running Tests
+
+From backend folder:
+
 pytest
-pytest -m pr1
-pytest -m pr2
-```
+
+## Running Frontend
+
+Navigate to frontend:
+
+cd frontend
+
+Install dependencies:
+
+npm install
+
+Start development server:
+
+npm run dev
+
+## AI Usage
+
+AI was used as a development assistant for:
+
+* Understanding requirements
+* Generating initial implementation ideas
+* Improving frontend structure
+* Reviewing possible edge cases
+
+The generated output was reviewed and adjusted to match the required API behavior, validation rules, status codes, and testing requirements.
+
+## Development Focus
+
+The goal was to build a clean and maintainable application by focusing on:
+
+* Correct API behavior
+* Simple architecture
+* Requirement completion
+* Testing
+* User experience improvements
+
